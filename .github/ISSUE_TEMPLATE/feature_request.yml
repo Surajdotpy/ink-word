@@ -1,0 +1,16 @@
+name: Suggest something
+description: A feature, a lesson, a template or a translation
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do students or teachers need to do?
+      description: Describe the task, not the button. For example "write a project with footnotes".
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+      description: How could it work? Optional.

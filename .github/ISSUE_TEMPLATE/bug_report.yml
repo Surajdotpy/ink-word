@@ -1,0 +1,35 @@
+name: Something does not work
+description: A bug, a file that opens wrongly, or a problem on a school computer
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: how
+    attributes:
+      label: How are you using Ink Word?
+      options: [Installer (InkWord-Setup.exe), Single file (InkWord.html), Built from source]
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Computer
+      description: Windows version and browser (for the single file), for example Windows 10, Edge 120
+  - type: textarea
+    id: file
+    attributes:
+      label: Sample file
+      description: Attach a small .docx that shows the problem. Remove names and private content first.
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: My report and any file I attached contain no private information about students
+          required: true
