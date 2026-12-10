@@ -1,6 +1,6 @@
 # Progress
 
-Last updated: 2026-12-11. Version 1.0.0 (first complete build).
+Last updated: 2026-12-11. Version 1.0.1.
 
 ## Status
 | Area | State |
@@ -28,7 +28,7 @@ Last updated: 2026-12-11. Version 1.0.0 (first complete build).
 - Never tried on a real school computer. Old browsers are covered by tests on Chromium 109.0.5414.0 (the oldest we target), not by real
   old PCs. The installer needs Windows 10+ (WebView2); the single file may work on Windows 7/8 with Chrome 109, untried.
 - On a processor 6x slower than a normal PC, typing in Chromium 109 lags (median 346 ms); up to 4x slower it is fine (median 92 ms).
-- Version 1.0.0 on GitHub was built before the font and typing-speed fixes below; they ship in the next release (1.0.1).
+- 1.0.0 on GitHub lacks the font and typing-speed fixes; 1.0.1 includes them.
 - The installer's offline WebView2 path is untested (the test PC already had it).
 - Installer is unsigned, so Windows SmartScreen shows "unknown publisher".
 - No desktop shortcut; not registered as the default app for `.docx`.

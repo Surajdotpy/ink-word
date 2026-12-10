@@ -1,7 +1,7 @@
 {
   "name": "ink-word",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Free offline word processor for students. Opens and saves .docx.",
   "license": "MIT",
   "type": "module",
