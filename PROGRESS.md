@@ -14,7 +14,7 @@ Last updated: 2026-12-11. Version 1.0.0 (first complete build).
 | Single-file build `release/InkWord.html` + `Start-InkWord.bat` | Done, launcher tested |
 | Windows installer (Tauri, offline WebView2) | Built and test-installed/uninstalled on one PC |
 | 100+ page performance | Tested: 109 pages, median key-to-screen 47 ms, layout 0.45 s |
-| GitHub repository, CI | Files written; repository not yet created or pushed |
+| GitHub repository, CI | Public at github.com/Surajdotpy/ink-word (MIT). CI green on GitHub's Windows runner: install, type check, unit tests, 17 browser checks, 109-page test |
 
 ## Tests (all passing on 2026-12-11)
 - `npm test`: 9 `.docx` round-trip tests.
@@ -33,7 +33,7 @@ Last updated: 2026-12-11. Version 1.0.0 (first complete build).
 - `.github/workflows/release.yml` has never run.
 
 ## Next (suggested order)
-1. Create the GitHub repository, push, enable Actions, check CI is green.
+1. Push a tag (`v1.0.0`) to run the release workflow and publish the installer; check it builds with Microsoft's compiler on GitHub.
 2. Try on 2 or 3 real school computers (Windows 10, older Edge) and fix what breaks.
 3. Code-sign the installer or document the SmartScreen steps for teachers.
 4. Footnotes, columns and different first-page header (most requested Word features in school work).
