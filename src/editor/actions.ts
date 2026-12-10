@@ -16,7 +16,8 @@ function installed() {
   const found = KNOWN.filter((f) => width(`"${f}", monospace`) !== mono || width(`"${f}", serif`) !== serif)
   return found.length ? found : KNOWN
 }
-export const FONTS = installed()
+// Calibri and Calibri Light are always offered: src/fonts.css supplies a look-alike when the PC has no copy.
+export const FONTS = [...new Set(['Calibri', 'Calibri Light', ...installed()])].sort((a, b) => a.localeCompare(b))
 export const FONT_SIZES = [8, 9, 10, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28, 36, 48, 72]
 
 export function resizeFont(e: Editor, dir: 1 | -1) {

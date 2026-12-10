@@ -14,9 +14,11 @@ checker before each release.
 | NSIS | Windows installer | zlib/libpng |
 
 ## Fonts
-No fonts are bundled. The page asks for **Calibri** and **Calibri Light** by name and uses them only if the computer already
-has them; otherwise it falls back to **Carlito** (metric-compatible, SIL OFL) or the system sans-serif.
-Documents saved as `.docx` reference these font names, which is how Word will display them.
+**Carlito** (`@fontsource/carlito`, SIL Open Font License 1.1, copyright the Carlito Project Authors) is bundled in four styles.
+It is drawn to the same measurements as Calibri, so text wraps and pages break in the same places. Calibri itself is not
+bundled: the page asks for **Calibri** and **Calibri Light** by name, uses the real fonts if the computer has them, and
+otherwise uses Carlito (see `src/fonts.css`). Documents saved as `.docx` still name Calibri, which is how Word will show them.
+The font licence allows bundling and redistribution; it may not be sold on its own.
 
 ## Not affiliated with Microsoft
 Ink Word is an independent project. "Microsoft", "Word", "Office", "Excel", "PowerPoint" and "Calibri" belong to their owners.

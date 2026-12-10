@@ -21,6 +21,10 @@ jobs:
         run: npm run build:portable
       - name: End-to-end test in Edge
         run: node scripts/e2e.mjs "$env:RUNNER_TEMP/e2e"
+      - name: Fonts, small screens and layout checks
+        run: node scripts/compat-check.mjs "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe" "$env:RUNNER_TEMP/compat"
+        env:
+          SLOW: 1
       - name: Long document test
         run: node scripts/long-check.mjs 90 "$env:RUNNER_TEMP/long"
       - uses: actions/upload-artifact@v4

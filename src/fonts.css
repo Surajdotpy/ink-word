@@ -1,0 +1,55 @@
+/*
+ * Calibri is not on every school computer and cannot be shipped. Carlito is a free font (SIL Open Font License)
+ * drawn to the same measurements, so text wraps and pages break in the same places.
+ * Each face tries the real font first and falls back to the bundled Carlito file.
+ */
+@font-face {
+  font-family: "Calibri";
+  font-style: normal;
+  font-weight: 400;
+  src: local("Calibri"), local("Carlito"), url("@fontsource/carlito/files/carlito-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Calibri";
+  font-style: italic;
+  font-weight: 400;
+  src: local("Calibri Italic"), local("Calibri-Italic"), local("Carlito Italic"), local("Carlito-Italic"), url("@fontsource/carlito/files/carlito-latin-400-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Calibri";
+  font-style: normal;
+  font-weight: 700;
+  src: local("Calibri Bold"), local("Calibri-Bold"), local("Carlito Bold"), local("Carlito-Bold"), url("@fontsource/carlito/files/carlito-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Calibri";
+  font-style: italic;
+  font-weight: 700;
+  src: local("Calibri Bold Italic"), local("Calibri-BoldItalic"), local("Carlito Bold Italic"), local("Carlito-BoldItalic"), url("@fontsource/carlito/files/carlito-latin-700-italic.woff2") format("woff2");
+}
+
+/* Calibri Light has no free twin; the regular weight of Carlito is the closest stand-in. */
+@font-face {
+  font-family: "Calibri Light";
+  font-style: normal;
+  font-weight: 400;
+  src: local("Calibri Light"), local("Calibri-Light"), local("Carlito"), url("@fontsource/carlito/files/carlito-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Calibri Light";
+  font-style: italic;
+  font-weight: 400;
+  src: local("Calibri Light Italic"), local("Calibri-LightItalic"), local("Carlito Italic"), url("@fontsource/carlito/files/carlito-latin-400-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Calibri Light";
+  font-style: normal;
+  font-weight: 700;
+  src: local("Carlito Bold"), local("Carlito-Bold"), url("@fontsource/carlito/files/carlito-latin-700-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Calibri Light";
+  font-style: italic;
+  font-weight: 700;
+  src: local("Carlito Bold Italic"), local("Carlito-BoldItalic"), url("@fontsource/carlito/files/carlito-latin-700-italic.woff2") format("woff2");
+}

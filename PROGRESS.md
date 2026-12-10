@@ -21,9 +21,14 @@ Last updated: 2026-12-11. Version 1.0.0 (first complete build).
 - `npm run e2e`: 17 browser checks with real key presses (also asserts no network requests and no script errors).
 - `scripts/long-check.mjs`: 109-page document, typing latency, save, reopen, print page count, stale-layout check.
 - `scripts/desktop-check.mjs`: open-with, Ctrl+S, refusal of non-document files, Hindi file names.
+- `scripts/compat-check.mjs`: bundled font measures the same as Calibri; no cut-off or sideways scrolling at 1366x768, 1024x768 and 800x600;
+  slow-processor layout and typing. Also run in Chromium 109.0.5414.0: all 16 browser checks and the 109-page test pass there.
 
 ## Not done or not verified
-- Never tried on a real school computer or an older Edge. Windows 7 and 8 are not supported (WebView2 needs Windows 10+).
+- Never tried on a real school computer. Old browsers are covered by tests on Chromium 109.0.5414.0 (the oldest we target), not by real
+  old PCs. The installer needs Windows 10+ (WebView2); the single file may work on Windows 7/8 with Chrome 109, untried.
+- On a processor 6x slower than a normal PC, typing in Chromium 109 lags (median 346 ms); up to 4x slower it is fine (median 92 ms).
+- Version 1.0.0 on GitHub was built before the font and typing-speed fixes below; they ship in the next release (1.0.1).
 - The installer's offline WebView2 path is untested (the test PC already had it).
 - Installer is unsigned, so Windows SmartScreen shows "unknown publisher".
 - No desktop shortcut; not registered as the default app for `.docx`.
@@ -48,6 +53,8 @@ Last updated: 2026-12-11. Version 1.0.0 (first complete build).
 | 2026-12-10 | One-file HTML as the main deliverable | Works from a USB stick with nothing to install |
 | 2026-12-10 | MinGW build instead of Visual Studio | Visual Studio Build Tools were several GB; C: had under 5 GB free |
 | 2026-12-11 | Skip full re-layout when a keystroke keeps its block the same height | Cut 95th-percentile typing delay from 434 ms to 69 ms on long documents |
+| 2026-12-11 | Bundle Carlito and alias it as "Calibri" / "Calibri Light" | School PCs may lack Calibri; without it pages would wrap differently from Word |
+| 2026-12-11 | Count words after typing pauses, not on every key | Whole-document recount was the top script cost; typing median on a 6x slower CPU fell from 291 ms to 134 ms |
 | 2026-12-11 | MIT licence | Maximum reuse by schools and other projects. Change before the first public release if you prefer copyleft |
 
 ## How to resume

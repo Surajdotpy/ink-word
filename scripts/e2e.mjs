@@ -9,7 +9,7 @@ import { pathToFileURL } from 'node:url'
 const out = resolve(process.argv[2] ?? join(tmpdir(), 'ink-e2e'))
 mkdirSync(out, { recursive: true })
 const url = pathToFileURL(resolve('dist-portable/index.html')).href
-const edge = spawn('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', ['--headless=new', '--remote-debugging-port=9334', '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'ink-')), '--window-size=1366,768', url])
+const edge = spawn(process.env.BROWSER || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', ['--headless=new', '--remote-debugging-port=9334', '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'ink-')), '--window-size=1366,768', url])
 const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 let failed = 0
 const check = (name, ok, info = '') => { if (!ok) failed++; console.log(ok ? 'ok  ' : 'FAIL', name, ok ? '' : JSON.stringify(info)) }
@@ -53,7 +53,8 @@ try {
   await call('Runtime.enable')
   await call('Network.enable')
   await call('Page.reload')
-  await wait(2500)
+  for (let i = 0; i < 120; i++) { await wait(500); const ok = await call('Runtime.evaluate', { expression: '!!document.querySelector(".ProseMirror")?.editor', returnByValue: true }); if (ok.result?.value) break }
+  await wait(500)
 
   await js(`e.commands.focus()`)
   await wait(200)

@@ -1,6 +1,7 @@
 import { createRoot } from 'react-dom/client'
 import { App } from './App'
 import { styleSheet } from './model'
+import './fonts.css'
 import './styles.css'
 
 const css = document.createElement('style')

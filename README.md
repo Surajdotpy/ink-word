@@ -14,6 +14,13 @@ No installing and no internet. It needs Microsoft Edge or Google Chrome (version
 school computers already have. If the .bat file is blocked, right-click `InkWord.html` and open it with Edge or Chrome.
 Save with **Ctrl+S**. For PDF, press **Ctrl+P** and choose "Save as PDF".
 
+## What it needs
+- **Single file:** Microsoft Edge or Google Chrome, version 109 or newer (tested on 109 and the current version). This includes
+  Windows 7 and 8 if Chrome 109 is installed there, though that has not been tried on a real PC.
+- **Installer:** Windows 10 or 11.
+- A screen of 800 x 600 or larger. Tested with a processor up to 4 times slower than a normal PC; beyond that typing lags.
+- No fonts needed: a Calibri look-alike (Carlito) is built in.
+
 ## Install it like a normal program (optional)
 Run `release/InkWord-Setup.exe` (about 290 MB). It installs for the current user, needs no administrator
 password and no internet, and adds a Start menu entry. To open a .docx with it, right-click the file, choose "Open with", then "Choose another app". It is not set as the default for .docx files.

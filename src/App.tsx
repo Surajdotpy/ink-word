@@ -308,15 +308,24 @@ function Status({ editor, pages, view, setView, count }: { editor: Editor; pages
     editor,
     selector: ({ editor: e }) => {
       const { from, to, empty, head } = e.state.selection
-      const d = e.state.doc
-      return { page: pageAt(e.state, head), words: countText(d.textBetween(0, d.content.size, '\n', ' ')).words, sel: empty ? 0 : countText(d.textBetween(from, to, '\n', ' ')).words }
+      return { page: pageAt(e.state, head), sel: empty ? 0 : countText(e.state.doc.textBetween(from, to, '\n', ' ')).words }
     },
   })
+  // Counting every word of a long document on each key press is slow on old computers, so it trails the typing.
+  const [words, setWords] = useState(0)
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const run = () => { timer = undefined; const d = editor.state.doc; setWords(countText(d.textBetween(0, d.content.size, '\n', ' ')).words) }
+    const later = () => { if (timer === undefined) timer = setTimeout(run, 400) }
+    run()
+    editor.on('update', later)
+    return () => { editor.off('update', later); clearTimeout(timer) }
+  }, [editor])
   const zoom = (z: number) => setView({ zoom: Math.min(3, Math.max(0.3, Math.round(z * 10) / 10)) })
   return (
     <div className="status">
       <span>Page {Math.min(s.page, pages)} of {pages}</span>
-      <button onClick={count}>{s.sel ? `${s.sel} of ${s.words}` : s.words} words</button>
+      <button onClick={count}>{s.sel ? `${s.sel} of ${words}` : words} words</button>
       <span className="grow" />
       {view.focus && <button onClick={() => setView({ focus: false })}>Exit focus (Esc)</button>}
       <button aria-label="Zoom out" onClick={() => zoom(view.zoom - 0.1)}>−</button>

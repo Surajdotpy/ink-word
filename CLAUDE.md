@@ -19,6 +19,8 @@ No backend and no database: documents are files. Crash recovery and lesson progr
 | `npm run build:portable` | Builds `release/InkWord.html` (one file, the main deliverable) |
 | `npm run e2e` | Drives the portable build in headless Edge with real key presses (needs Windows + Edge) |
 | `node scripts/long-check.mjs 90` | 100+ page performance and layout test |
+| `node scripts/compat-check.mjs [browser.exe]` | Font match, 800x600 to 1366x768 screens, slow CPU (`SLOW=4`), `PROFILE=1` shows where typing time goes |
+| `BROWSER=<chrome.exe> npm run e2e` | Run the browser checks in another browser, e.g. Chromium 109 (the oldest supported) |
 | `node scripts/desktop-check.mjs <ink-word.exe> <a.docx>` | Tests the built desktop app |
 | `npx tauri build` | Windows installer (see "Desktop build" below) |
 
@@ -36,8 +38,8 @@ No backend and no database: documents are files. Crash recovery and lesson progr
 2. **Round trip.** Every feature that changes the document must export to `.docx` and import back unchanged.
    Add a case to `tests/docx.test.ts`. Things we cannot keep must be added to the `lost` list in `import.ts` so the user is warned.
 3. **Never lose work.** Keep crash recovery, the unsaved-changes prompt and the warn-before-overwrite flow working.
-4. **No Microsoft assets.** Do not copy Microsoft code, logos, icons or fonts. Calibri is only referenced by name
-   (it is used if installed; Carlito is the fallback). Icons are Fluent UI System Icons (MIT).
+4. **No Microsoft assets.** Do not copy Microsoft code, logos, icons or fonts. Calibri is only referenced by name; if the PC
+   lacks it, `src/fonts.css` falls back to the bundled Carlito (same measurements, SIL OFL). Icons are Fluent UI System Icons (MIT).
 5. **Rust file access stays narrow.** `src-tauri/src/main.rs` allows only absolute paths ending in docx, html, htm or txt.
 6. Units in the model are **points**; on screen 1 pt = 96/72 px (`PX`).
 

@@ -10,7 +10,7 @@ const SECTIONS = Number(process.argv[2] ?? 60)
 const out = resolve(process.argv[3] ?? join(tmpdir(), 'ink-long'))
 mkdirSync(out, { recursive: true })
 const url = pathToFileURL(resolve('release/InkWord.html')).href
-const edge = spawn('C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', ['--headless=new', '--remote-debugging-port=9336', '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'ink-')), '--window-size=1366,768', url])
+const edge = spawn(process.env.BROWSER || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', ['--headless=new', '--remote-debugging-port=9336', '--user-data-dir=' + mkdtempSync(join(tmpdir(), 'ink-')), '--window-size=1366,768', url])
 const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 let failed = 0
 const check = (name, ok, info = '') => { if (!ok) failed++; console.log(ok ? 'ok  ' : 'FAIL', name, ok ? '' : JSON.stringify(info)) }
@@ -42,7 +42,8 @@ try {
   }
   await call('Runtime.enable')
   await call('Page.reload')
-  await wait(2500)
+  for (let i = 0; i < 120; i++) { await wait(500); const ok = await call('Runtime.evaluate', { expression: '!!document.querySelector(".ProseMirror")?.editor', returnByValue: true }); if (ok.result?.value) break }
+  await wait(500)
 
   const built = await js(`
     const words='school student reading writing practise computer lesson teacher classroom morning library science history garden water river mountain village market festival music drawing'.split(' ');
